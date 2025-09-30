@@ -3,9 +3,25 @@ package view;
 import java.util.Scanner;
 
 public class Menu {
+
+    // Método sobre()
+    public static void sobre() {
+        System.out.println("\nSistema E-commerce da Ale");
+        System.out.println("Desenvolvido por Alessandra");
+        System.out.println("Versão 1.0 - Setembro/2025");
+    }
+
+    // Método keyPress()
+    public static void keyPress(Scanner leia) {
+        System.out.println("\nPressione Enter para continuar...");
+        leia.nextLine();
+    }
+
     public static void main(String[] args) {
         Scanner leia = new Scanner(System.in);
         int opcao = 0;
+
+        sobre(); // Exibe informações do sistema no início
 
         while (opcao != 3) {
             System.out.println("\n==============================");
@@ -16,19 +32,23 @@ public class Menu {
             System.out.println("3 - Sair");
             System.out.print("Digite a opção desejada: ");
             opcao = leia.nextInt();
+            leia.nextLine(); // Limpa o Enter que ficou no buffer
 
             switch (opcao) {
                 case 1:
                     System.out.println("Cadastrar Produto...");
+                    keyPress(leia);
                     break;
                 case 2:
                     System.out.println("Listar Produtos...");
+                    keyPress(leia);
                     break;
                 case 3:
                     System.out.println("Saindo do sistema...");
                     break;
                 default:
                     System.out.println("Opção inválida. Tente novamente.");
+                    keyPress(leia);
             }
         }
 
