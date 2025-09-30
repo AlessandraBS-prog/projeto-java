@@ -1,6 +1,11 @@
 package view;
 
 import java.util.Scanner;
+import model.Produto;
+import model.ProdutoFisico;
+import model.ProdutoDigital;
+import repository.ProdutoRepository;
+
 
 public class Menu {
 
@@ -40,9 +45,16 @@ public class Menu {
                     keyPress(leia);
                     break;
                 case 2:
-                    System.out.println("Listar Produtos...");
+                    Produto p1 = new ProdutoFisico(1, "Camiseta", 49.90, 0.3);
+                    Produto p2 = new ProdutoDigital(2, "E-book Java", 29.90, 5);
+
+                    p1.visualizar();
+                    System.out.println();
+                    p2.visualizar();
+
                     keyPress(leia);
                     break;
+
                 case 3:
                     System.out.println("Saindo do sistema...");
                     break;
